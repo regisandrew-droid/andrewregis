@@ -232,8 +232,8 @@ body{overflow-x:clip}
   .photo{height:calc((50cqw + 50vw - 44px) * 9 / 32)}
 }
 .vcredit{margin:12px 0 0;text-align:center;font:400 16px/1.3 Fraunces,Georgia,serif;color:var(--muted)}
-/* Phone: artist names at two-thirds size, "Dir. by" lines at half size. */
-@media(max-width:700px){.film p{font-size:calc(17px * 2 / 3)}.film .dir{font-size:calc(22px / 2)}}
+/* Phone: "Dir. by" lines at half size. */
+@media(max-width:700px){.film .dir{font-size:calc(22px / 2)}}
 /* Video player. Any YouTube link on the page opens here and plays in place. */
 .yt{position:fixed;inset:0;z-index:60;background:rgba(10,11,7,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:72px 24px 32px}
 .yt.open{display:flex}
