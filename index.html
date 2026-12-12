@@ -231,6 +231,7 @@ body{overflow-x:clip}
   /* Same height as a film thumbnail: half of the film row's width (it runs to the right edge) less the gap, at 16:9 */
   .photo{height:calc((50cqw + 50vw - 44px) * 9 / 32)}
 }
+.vcredit{margin:12px 0 0;text-align:center;font:400 16px/1.3 Fraunces,Georgia,serif;color:var(--muted)}
 /* Video player. Any YouTube link on the page opens here and plays in place. */
 .yt{position:fixed;inset:0;z-index:60;background:rgba(10,11,7,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:72px 24px 32px}
 .yt.open{display:flex}
@@ -271,6 +272,7 @@ body{overflow-x:clip}
         <span class="vplay" aria-hidden="true"></span>
         <span class="vcap"><b>Kal Banx - Lose Control (Official Video)</b><span>Play video</span></span>
       </a>
+      <p class="vcredit">Directed by Omar Jones</p>
     </div>
     <div class="gallery" data-set="nolan">
       <div class="ghead"><h3>Nolan Gross for Soley</h3><div class="rail-nav"><button type="button" class="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
