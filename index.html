@@ -234,6 +234,9 @@ body{overflow-x:clip}
 .vcredit{margin:12px 0 0;text-align:center;font:400 16px/1.3 Fraunces,Georgia,serif;color:var(--muted)}
 /* Phone: "Dir. by" lines at half size. */
 @media(max-width:700px){.film .dir{font-size:calc(22px / 2)}}
+/* Thin divider halfway through the space between sections. */
+#photo,.hero,#music,#contact{position:relative}
+#photo::before,.hero::before,#music::before,#contact::before{content:"";position:absolute;top:48px;left:0;right:0;height:1px;background:var(--line);pointer-events:none}
 /* Video player. Any YouTube link on the page opens here and plays in place. */
 .yt{position:fixed;inset:0;z-index:60;background:rgba(10,11,7,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:72px 24px 32px}
 .yt.open{display:flex}
