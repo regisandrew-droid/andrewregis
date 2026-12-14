@@ -239,6 +239,7 @@ body{overflow-x:clip}
 #photo::before,.hero::before,#music::before,#contact::before{content:"";position:absolute;top:47px;left:0;right:0;height:2px;pointer-events:none;background:linear-gradient(to right,var(--line) calc(50% - 30px),transparent calc(50% - 30px),transparent calc(50% + 30px),var(--line) calc(50% + 30px))}
 /* Small AR monogram in the gap. Decorative, so screen readers skip it. */
 #photo::after,.hero::after,#music::after,#contact::after{content:"AR";content:"AR" / "";position:absolute;top:48px;left:50%;transform:translate(-50%,-50%);font:600 14px/1 Fraunces,Georgia,serif;letter-spacing:.08em;color:var(--muted);pointer-events:none}
+#bts{padding-top:56px}
 /* Video player. Any YouTube link on the page opens here and plays in place. */
 .yt{position:fixed;inset:0;z-index:60;background:rgba(10,11,7,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:72px 24px 32px}
 .yt.open{display:flex}
@@ -309,6 +310,12 @@ body{overflow-x:clip}
     <figure class="hero-photo"><picture><source media="(max-width:700px)" srcset="photo-wide.jpg"><img src="photo.jpg" alt="Black-and-white portrait, seated in a studio" width="1200" height="1200" loading="lazy"></picture></figure>
   </header>
 
+  <section id="bts" aria-label="Behind the Camera">
+    <div class="gallery" data-set="dario">
+      <div class="ghead"><div class="gtitle"><h3>Behind the Camera</h3><a class="glink" href="https://www.instagram.com/dariostluc/" target="_blank" rel="noopener noreferrer" aria-label="Photos by Dario St.Luc on Instagram (opens in a new tab)">Photos by Dario St.Luc<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div><div class="rail-nav"><button type="button" class="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="photos" role="region" aria-label="Behind the Camera, photos by Dario St.Luc" tabindex="0"></div>
+    </div>
+  </section>
   <section id="music">
     <h2>Music credits</h2>
     <div class="scroll">
@@ -521,6 +528,11 @@ const sets = {
     {f:"kingphillip-02.webp", w:2400, h:1600, a:"Overhead view of a man sitting on a bed in a dim blue room, holding a baby"},
     {f:"kingphillip-04.webp", w:2400, h:1600, a:"Silhouette of a man holding a baby at a bedroom window, three sets of blinds glowing"},
     {f:"kingphillip-06.webp", w:2400, h:1600, a:"Baby looking at the camera over a man's shoulder, hand resting on his back"}
+  ],
+  dario: [
+    {f:"dario-01.webp", w:1279, h:1600, a:"Two people on a film set, one in a striped shirt, black and white"},
+    {f:"dario-02.webp", w:1280, h:1600, a:"Three people standing on a studio set behind a camera monitor, black and white"},
+    {f:"dario-03.webp", w:1280, h:1600, a:"Two people talking on a film set, black and white"}
   ]
 };
 // Full-size viewer. Opens on the photo that was clicked and steps through that carousel's photos with arrows, keys or a swipe.
