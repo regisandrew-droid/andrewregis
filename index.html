@@ -240,6 +240,15 @@ body{overflow-x:clip}
 /* Small AR monogram in the gap. Decorative, so screen readers skip it. */
 #photo::after,.hero::after,#music::after,#contact::after{content:"AR";content:"AR" / "";position:absolute;top:48px;left:50%;transform:translate(-50%,-50%);font:600 14px/1 Fraunces,Georgia,serif;letter-spacing:.08em;color:var(--muted);pointer-events:none}
 #bts{padding-top:56px}
+/* Galleries where each photo carries its own photographer credit underneath. */
+.credited .ghead{justify-content:flex-end}
+.credited .photo{height:auto;display:flex;flex-direction:column}
+.credited .pbtn{height:calc((100vw - 8px) / 1.08)}
+@media(min-width:701px){.credited .pbtn{height:calc((50cqw + 50vw - 44px) * 9 / 32)}}
+.pcred{width:0;min-width:100%;margin-top:8px;font-size:12px;line-height:1.3;color:var(--muted)}
+.pcred a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.pcred a:hover{color:var(--ink)}
+@media(max-width:700px){.credited .pcred{padding:0 4px}}
 /* Video player. Any YouTube link on the page opens here and plays in place. */
 .yt{position:fixed;inset:0;z-index:60;background:rgba(10,11,7,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:72px 24px 32px}
 .yt.open{display:flex}
@@ -310,10 +319,10 @@ body{overflow-x:clip}
     <figure class="hero-photo"><picture><source media="(max-width:700px)" srcset="photo-wide.jpg"><img src="photo.jpg" alt="Black-and-white portrait, seated in a studio" width="1200" height="1200" loading="lazy"></picture></figure>
   </header>
 
-  <section id="bts" aria-label="Behind the Camera">
-    <div class="gallery" data-set="dario">
-      <div class="ghead"><div class="gtitle"><h3>Behind the Camera</h3><a class="glink" href="https://www.instagram.com/dariostluc/" target="_blank" rel="noopener noreferrer" aria-label="Photos by Dario St.Luc on Instagram (opens in a new tab)">Photos by Dario St.Luc<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div><div class="rail-nav"><button type="button" class="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-      <div class="photos" role="region" aria-label="Behind the Camera, photos by Dario St.Luc" tabindex="0"></div>
+  <section id="bts" aria-label="Behind the camera">
+    <div class="gallery credited" data-set="dario">
+      <div class="ghead"><div class="rail-nav"><button type="button" class="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="photos" role="region" aria-label="Behind the camera photos" tabindex="0"></div>
     </div>
   </section>
   <section id="music">
@@ -530,9 +539,9 @@ const sets = {
     {f:"kingphillip-06.webp", w:2400, h:1600, a:"Baby looking at the camera over a man's shoulder, hand resting on his back"}
   ],
   dario: [
-    {f:"dario-01.webp", w:1279, h:1600, a:"Two people on a film set, one in a striped shirt, black and white"},
-    {f:"dario-02.webp", w:1280, h:1600, a:"Three people standing on a studio set behind a camera monitor, black and white"},
-    {f:"dario-03.webp", w:1280, h:1600, a:"Two people talking on a film set, black and white"}
+    {f:"dario-01.webp", w:1279, h:1600, a:"Two people on a film set, one in a striped shirt, black and white", c:"Dario St.Luc", u:"https://www.instagram.com/dariostluc/"},
+    {f:"dario-02.webp", w:1280, h:1600, a:"Three people standing on a studio set behind a camera monitor, black and white", c:"Dario St.Luc", u:"https://www.instagram.com/dariostluc/"},
+    {f:"dario-03.webp", w:1280, h:1600, a:"Two people talking on a film set, black and white", c:"Dario St.Luc", u:"https://www.instagram.com/dariostluc/"}
   ]
 };
 // Full-size viewer. Opens on the photo that was clicked and steps through that carousel's photos with arrows, keys or a swipe.
@@ -547,6 +556,7 @@ const lb = (() => {
     const n = cur.list.length, p = cur.list[idx = (i + n) % n], t = ++tok;
     img.alt = p.a; img.src = "photos/" + p.f;
     cnt.textContent = (idx + 1) + " / " + n;
+    if (p.c) ttl.textContent = "Photo: " + p.c;
     const hi = new Image(); hi.onload = () => { if (t === tok) img.src = hi.src; }; hi.src = big(p);
     warm(idx + 1); warm(idx - 1);
   };
@@ -589,7 +599,7 @@ document.querySelectorAll(".gallery").forEach(g => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Only the first few photos of the first carousel load straight away; the rest wait until they are near the screen.
   rail.innerHTML = list.map((p, i) =>
-    `<figure class="photo"><button type="button" class="pbtn" aria-label="View larger: ${esc(p.a)}"><img src="photos/${p.f}" alt="${esc(p.a)}" width="${p.w}" height="${p.h}"${g.dataset.set === "bp" && i < 3 ? "" : ' loading="lazy"'} decoding="async" draggable="false"></button></figure>`).join("");
+    `<figure class="photo"><button type="button" class="pbtn" aria-label="View larger: ${esc(p.a)}"><img src="photos/${p.f}" alt="${esc(p.a)}" width="${p.w}" height="${p.h}"${g.dataset.set === "bp" && i < 3 ? "" : ' loading="lazy"'} decoding="async" draggable="false"></button>${p.c ? `<figcaption class="pcred">Photo: ${p.u ? `<a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">${esc(p.c)}</a>` : esc(p.c)}</figcaption>` : ""}</figure>`).join("");
 
   // Each photo's snap position, so the arrows always land exactly on one. Past the last photo it wraps to the first.
   const targets = () => {
@@ -607,7 +617,7 @@ document.querySelectorAll(".gallery").forEach(g => {
     const f = e.target.closest(".photo");
     if (!f) return;
     lb.open({
-      list, title: g.querySelector("h3").textContent, index: [...rail.children].indexOf(f),
+      list, title: g.querySelector("h3") ? g.querySelector("h3").textContent : "", index: [...rail.children].indexOf(f),
       // On close, line the row up with the photo that was last viewed and hand focus back to it.
       sync: i => { rail.scrollTo({left: targets()[i], behavior: "auto"}); return rail.children[i].querySelector(".pbtn"); }
     });
