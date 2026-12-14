@@ -236,9 +236,7 @@ body{overflow-x:clip}
 @media(max-width:700px){.film .dir{font-size:calc(22px / 2)}}
 /* Divider halfway through the space between sections. */
 #photo,.hero,#music,#contact{position:relative}
-#photo::before,.hero::before,#music::before,#contact::before{content:"";position:absolute;top:47px;left:0;right:0;height:2px;pointer-events:none;background:linear-gradient(to right,var(--line) calc(50% - 30px),transparent calc(50% - 30px),transparent calc(50% + 30px),var(--line) calc(50% + 30px))}
-/* Small AR monogram in the gap. Decorative, so screen readers skip it. */
-#photo::after,.hero::after,#music::after,#contact::after{content:"AR";content:"AR" / "";position:absolute;top:48px;left:50%;transform:translate(-50%,-50%);font:600 14px/1 Fraunces,Georgia,serif;letter-spacing:.08em;color:var(--muted);pointer-events:none}
+#photo::before,.hero::before,#music::before,#contact::before{content:"";position:absolute;top:47px;left:0;right:0;height:2px;pointer-events:none;background:var(--line)}
 #bts{padding-top:56px}
 /* Galleries where each photo carries its own photographer credit underneath. */
 .credited .ghead{justify-content:flex-end}
